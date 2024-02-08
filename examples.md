@@ -1,9 +1,3 @@
----
-title: Task Examples
-status: draft
-date: 2024-02-08
-tags: 
----
 
 
 # Hello World

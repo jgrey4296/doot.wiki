@@ -1,9 +1,5 @@
----
-title: Tasks
-status: draft
-date: 2023-12-11
-tags: 
----
+
+# Tasks Specified in Toml
 
 The General form of a Task in TOML is:
 ```toml
