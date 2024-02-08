@@ -1,7 +1,10 @@
+![doot](https://github.com/jgrey4296/doot/assets/5943270/170a5631-6175-4d92-8d66-e26aa2c2e472)
+
 # Doot Documentation
 
-[[doot.jpg|alt=doot]]
+[[Examples|examples.md]] 
 
-[[Examples|examples.md]]
-[[Authoring Tasks|authoring_tasks]]
+[[Authoring Tasks|authoring_tasks]] 
+
 [[Extending|extending_doot]]
+
