@@ -1,8 +1,5 @@
----
-title: Doot Introduction
-status: draft
-date: 2023-12-11
-tags: 
----
+# Doot Documentation
 
-[Examples](./examples.md)
+[[Examples|examples.md]]
+[[Authoring Tasks|authoring/authoring_tasks]]
+[[Extending|extending/extending_doot]]
