@@ -459,3 +459,4 @@ actions              = [
 required-for          = ["file:>{data}/is-there.txt"]                   # <list[DootTaskArtifact | pl.Path | str]>
 
 ```
+# TODO Stream large xml and select portions
