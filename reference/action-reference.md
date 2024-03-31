@@ -1,2 +1,86 @@
 
 # Action Reference
+
+``` toml
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+basic    =       "doot.actions.base_action:DootBaseAction"
+shell    =       "doot.actions.shell:DootShellAction"
+interact =       "doot.actions.shell:DootInteractiveAction"
+user     =       "doot.actions.io:UserInput"
+read     =       "doot.actions.io:ReadAction"
+copy     =       "doot.actions.io:CopyAction"
+move     =       "doot.actions.io:MoveAction"
+touch    =       "doot.actions.io:TouchFileAction"
+
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+"link!"   =  "doot.actions.io:LinkAction"
+"backup!" =  "doot.actions.io:BackupAction"
+"write!"  =  "doot.actions.io:WriteAction"
+"dir!"    =  "doot.actions.io:EnsureDirectory"
+"delete!" =  "doot.actions.io:DeleteAction"
+"break!"  =  "doot.actions.util:action_debugger"
+"type!"   =  "doot.actions.util:typecheck"
+
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+"exists?"       = "doot.actions.control_flow:SkipIfFileExists"
+"ext?"          = "doot.actions.control_flow:SkipUnlessSuffix"
+"pred?"         = "doot.actions.control_flow:CancelOnPredicateAction"
+"installed?"    = "doot.actions.control_flow:AssertInstalled"
+"dir?"          = "doot.actions.io:EnsureDirectory"
+
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+"json.read"     =  "doot.actions.json:ReadJson"
+"json.write"    =  "doot.actions.json:WriteJson"
+"json.parse"    =  "doot.actions.json:ParseJson"
+"json.nl.read"  =  "doot.actions.json:ReadJsonLines"
+"json.nl.write" =  "doot.actions.json:WriteJsonLines"
+
+"tar!"          =  "doot.actions.compression:TarCompressAction"
+"untar!"        =  "doot.actions.compression:TarDecompressAction"
+"tar.list"      =  "doot.actions.compression:TarListAction"
+"zip.new"       =  "doot.action.compression:ZipNewAction"
+"zip.add"       =  "doot.actions.compression:ZipAddAction"
+"zip.get"       =  "doot.actions.compression:ZipGetAction"
+"zip.list"      =  "doot.actions.compression:ZipListAction"
+
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+"post.put"                    =  "doot.actions.postbox:PutPostAction"
+"post.get"                    =  "doot.actions.postbox:GetPostAction"
+"state.add"                   =  "doot.actions.state:AddStateAction"
+"state.add.fn"                =  "doot.actions.state:AddStateFn"
+"state.add.path.parts"        =  "doot.actions.state:PathParts"
+
+
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+"say.time" = "doot.actions.speak:SpeakTimeAction"
+"log"      = "doot.actions.control_flow:LogAction"
+
+
+[[doot.aliases.action]]
+# Map {alias} -> CodeRef String
+"job.queue"           = "doot.actions.job_actions:JobQueueAction"
+"job.queue.head"      = "doot.actions.job_actions:JobQueueHead"
+
+"job.expand"          = "doot.actions.job_actions:JobExpandAction"
+"job.gen"             = "doot.actions.job_actions:JobGenerate"
+
+"job.walk"            = "doot.actions.job_actions:JobWalkAction"
+"job.limit"           = "doot.actions.job_actions:JobLimitAction"
+
+"job.match"           = "doot.actions.job_actions:JobMatchAction"
+"job.sub.name"        = "doot.actions.job_actions:JobSubNamer"
+"job.actions.prepend" = "doot.actions.job_actions:JobPrependActions"
+"job.actions.append"  = "doot.actions.job_actions:JobAppendActions"
+"job.injector"        = "doot.actions.job_actions:JobInjector"
+"job.inject.path"     = "doot.actions.job_actions:JobInjectPathParts"
+"job.inject.shadow"   = "doot.actions.job_actions:JobInjectShadowAction"
+
+```
+
+```
