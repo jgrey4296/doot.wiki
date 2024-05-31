@@ -3,7 +3,7 @@
 Actions, at heart, are functions of the form:
 
 ``` python
-def an_action(spec:DootActionSpec, state:dict) -> None|dict|bool|ActionResponseEnum:
+def an_action(spec:ActionSpec, state:dict) -> None|dict|bool|ActionResponseEnum:
     return {}
 ```
 

@@ -59,7 +59,7 @@ import logging
 printer = logging.getLogger("doot._printer")
 
 def simple(spec, state):
-    # spec is a doot.structs.DootActionSpec
+    # spec is a doot.structs.ActionSpec
     # state is a dict.
     printer.info("A Really basic action")
     # Add data back to the task state:
@@ -189,7 +189,6 @@ mixins               = ["job:match", "job:walker"]                    # <list>  
 inject               = ["fpath"]                                             # <list[str]>
 queue_behaviour      = "default"                                      # <str>                default | auto | reactive
 exts                 = [".json", ".bib", ".txt"]                      # <list[str]>
-print_levels         = {execute="INFO"}
 roots                = ["{data}"]                                     # <list[str|pl.Path]>  Places the Walker will start
 recursive            = true                                          # <bool>
 match_fn             = "ext"                                          # <callable>            : Callable[[job, spec], TaskName]. identity|ext|coderef
@@ -199,7 +198,6 @@ match_map            = { ".json"="bloo::json.handler", ".bib"="bloo::bib.handler
 [[tasks.bloo]]
 name = "json.handler"
 ctor = "task"
-# print_levels = {execute="INFO", action="INFO"}
 actions = [
         {do="log", msg="Json Handler for: {fpath}"},
 ]
@@ -207,7 +205,6 @@ actions = [
 [[tasks.bloo]]
 name = "bib.handler"
 ctor = "task"
-# print_levels = {execute="INFO", action="INFO"}
 actions = [
         {do="log", msg="Bib Handler for: {fpath}"},
 ]
@@ -215,9 +212,8 @@ actions = [
 [[tasks.bloo]]
 name = "txt.handler"
 ctor = "task"
-# print_levels = {execute="INFO", action="INFO"}
 actions = [
-        {do="log", msg="Txt Handler for: {fpath}", level="WARN"},
+        {do="log", msg="Txt Handler for: {fpath}", level="WARNING"},
 ]
 ```
 
@@ -236,14 +232,12 @@ accept_fn                  = "tasks_code.basic:glob_filter"
 recursive                  = true
 sub_task                   = "example::_walker.subtask"
 head_task                  = "example::_walker.end"
-print_levels               = {head="INFO"}
 
 [[tasks.example]]
 name                 = "_walker.subtask"
 version              = "0.1"                # <str>
 ctor                 = "task"               # <type>
 doc                  = ["The subtask used for the walker task"]
-print_levels         = {head="INFO", action="WARN", execute="INFO"}
 actions              = [
                      { do="log", msg="fname value: {fname}"}
 ]                   # <list[Any]>
@@ -253,7 +247,6 @@ name                 = "_walker.end"
 version              = "0.1"                # <str>
 ctor                 = "task" # <type>
 doc                  = ["The task run at the end of walking the file system"]
-print_levels         = {head="INFO"}
 actions              = [
                      { do="log", msg="Finished Filtered Glob"}
 ]                   # <list[Any]>
@@ -270,7 +263,6 @@ version              = "0.1"                                                    
 ctor                 = "job"                                                                # <type>
 mixins               = ["job:limit", "job:walker", "job:terse"]
 doc                  = ["Load each bib file and reformat it"]                               # <list[str]>
-print_levels         = {action="WARN", execute="WARN"}                                      # <Dict: {'action', 'execute', 'build', 'sleep', 'head'}>
 inject               = ["fpath", "fstem", "fname"]                                          # <('list',)>
 roots                = ["{bib}"]                                                            # <list[str|pl.Path]>  Places the job:walker will start
 exts                 = [".bib"]                                                             # <list[str]>
@@ -298,7 +290,6 @@ version      = "0.1"
 ctor         = "task"
 doc          = ["A simple task that says hello"]
 blah         = "hello"
-print-levels = {head="INFO", execute="INFO", action="WARN"}
 actions      = [{do="log", msg="Builder says: {blah}"}]
 
 [[tasks.automake]]
@@ -326,7 +317,6 @@ ctor                 = "task"                                                   
 doc                  = ["This runs without the user calling it"]                         # <list[str]>
 actions              = [{do="log", msg="autoqueued pre-task running"}]                   # <list[Any]>
 priority             = 5                                                                 # <int>
-print_levels         = {head="INFO", execute="INFO", action="WARN"}                      # <Dict: {'head', 'build', 'action', 'execute', 'sleep'}>
 queue_behaviour      = "auto"                                                            # <bool>
 
 [[tasks.autoqueue]]
@@ -337,7 +327,6 @@ doc                  = ["this runs only if the dependent task runs"]            
 actions              = [{do="log", msg="autoqueued post-task running"}]                       # <list[Any]>
 depends-on           = ["autoqueue::head"]
 priority             = 5                                                              # <int>
-print_levels         = {head="INFO", execute="INFO", action="WARN"}                   # <Dict: {'head', 'build', 'action', 'execute', 'sleep'}>
 queue_behaviour      = "reactive"                                                     # <bool>
 
 [[tasks.autoqueue]]
@@ -346,9 +335,8 @@ version              = "0.1"                # <str>
 ctor                 = "task"               # <type>
 doc                  = ["This runs *after* the dependency, even though it has a higher priority"]
 actions              = [{ do="log", msg="running basic" }]                   # <list[Any]>
-depends_on           = ["autoqueue::auto.pre"]                               # <list[DootTaskArtifact]>
+depends_on           = ["autoqueue::auto.pre"]                               # <list[TaskArtifact]>
 priority             = 10                                                    # <int>
-print_levels         = {head="INFO", action="WARN"}                          # <Dict: {'sleep', 'action', 'build', 'execute', 'head'}>
 flags                = [ "TASK" ]                                            # <TaskFlags>
 inject               = []                                                    # <list[str]>
 
@@ -422,7 +410,7 @@ doc                  = ["This shouldn't log 'test', because the file dep doesnt 
 actions              = [
                      {do="log", msg="test"}
 ]                   # <list[Any]>
-depends-on           = ["file:>{data}/not-there.txt"]                   # <list[DootTaskArtifact | pl.Path | str]>
+depends-on           = ["file:>{data}/not-there.txt"]                   # <list[TaskArtifact | pl.Path | str]>
 
 [[tasks.simple]]
 name                 = "file.deps.op"
@@ -432,7 +420,7 @@ doc                  = ["this should run"]  # <list[str]>
 actions              = [
                      {do="log", msg="test"}
 ]                   # <list[Any]>
-depends-on           = ["file:>{data}/is-there.txt"]                   # <list[DootTaskArtifact | pl.Path | str]>
+depends-on           = ["file:>{data}/is-there.txt"]                   # <list[TaskArtifact | pl.Path | str]>
 
 
 [[tasks.simple]]
@@ -443,7 +431,7 @@ doc                  = ["doesnt run if file.deps.nop is defined"]  # <list[str]>
 actions              = [
                      {do="log", msg="test"}
 ]                   # <list[Any]>
-depends-on           = ["file:>{data}/*.txt"]                   # <list[DootTaskArtifact | pl.Path | str]>
+depends-on           = ["file:>{data}/*.txt"]                   # <list[TaskArtifact | pl.Path | str]>
 
 
 [[tasks.simple]]
@@ -456,7 +444,7 @@ actions              = [
                      {do="write!", from_="val", to="{data}/is-there.txt"}
 
 ]                   # <list[Any]>
-required-for          = ["file:>{data}/is-there.txt"]                   # <list[DootTaskArtifact | pl.Path | str]>
+required-for          = ["file:>{data}/is-there.txt"]                   # <list[TaskArtifact | pl.Path | str]>
 
 ```
 # TODO Stream large xml and select portions

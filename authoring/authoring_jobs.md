@@ -1,5 +1,5 @@
 # Authoring Jobs
-Jobs are tasks whose actions eventually return a list of `DootTaskSpec`s to queue up.
+Jobs are tasks whose actions eventually return a list of `TaskSpec`s to queue up.
 
 ## Subtasking
 

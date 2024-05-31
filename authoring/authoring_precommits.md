@@ -37,7 +37,6 @@ With the corresponding tasks:
 name         = "simple.msg"
 ctor         = "task"
 cli          = [{ name="msgfile", type="str", default="", positional=true},]
-print_levels = { head="INFO", build="INFO", execute="INFO", sleep="INFO", action="INFO" }
 actions      = [
         {do="log", msg="Got: {msgfile}" },
         {do="doot.actions.io:AppendAction", args=["## EXAMPLE DOOT MSG ADD"], to="{msgfile}"},
@@ -48,7 +47,6 @@ actions      = [
 name         = "simple.precommit"
 ctor         = "task"
 cli          = [{ name="changed", type="list", default=[], positional=true}]
-print_levels = { head="INFO", build="INFO", execute="INFO", sleep="INFO", action="INFO" }
 actions      = [
         {do="log", msg="Changed files: {rest} "},
 ]

@@ -47,8 +47,6 @@ The above will create a custom "example::customise.this" task, that says "Doot" 
 
 ## Priority
 
-## Print Levels
-
 
 # Extra 
 
