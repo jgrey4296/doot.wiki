@@ -260,7 +260,16 @@ https://gruntjs.com/
 };
 ```
 
+## Go-Based
+### Task
+https://taskfile.dev/
+## Rust-Based
+### Just
+https://just.systems/man/en/
 ## Toml Based
+
+### Mise
+https://mise.jdx.dev/tasks/toml-tasks.html
 
 ### Cargo
 https://doc.rust-lang.org/cargo/

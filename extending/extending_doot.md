@@ -6,5 +6,18 @@ for a number of defined api points:
 - Command Loaders
 - Task Loaders
 - Arg Parsers
-- Tracekrs
+- Trackers
 - Runners
+
+# How to register plugins on the system
+
+
+# Writing Commands
+
+# Writing Loaders
+
+# Writing Parsers
+
+# Writing Trackers
+
+# Writing Runners
