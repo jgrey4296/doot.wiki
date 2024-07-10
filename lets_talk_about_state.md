@@ -84,7 +84,7 @@ Paths and locations can easily get complex, especially when working with variabl
 ``` python
 from doot.structs import DKey
 # Make a key that expands as a path
-key = DKey("{myroot}/subdir/{name}", mark=DKey.mark.PATH)
+key = DKey("{myroot}/subdir/{name}", explicit=True, mark=DKey.mark.PATH)
 # Expand it:
 result : pl.Path = key.expand({"myroot": pl.Path.cwd()}, {"name": "bob"})
 assert(result == (pl.Path.cwd() / "subdir" / "bob"))
