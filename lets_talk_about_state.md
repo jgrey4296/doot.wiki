@@ -20,6 +20,28 @@ multi          : DKey = DKey("{simple} :: {second}")
 typed_key      : DKey = DKey("something", check=set|list)
 ```
 
+There are specialised DKey types:
+```python
+# Will expand to a path:
+path_key = DKey("{temp}/{name}.log", mark=DKey.mark.PATH)
+# Will expand to a task name:
+name_key = DKey("{blah}::{bloo}", mark=DKey.mark.TASK)
+# Will expand to a code reference:
+code_key = DKey("doot.structs:{cls}", mark=DKey.mark.CODE)
+# Redirection:
+redirect = DKey("{test_}")
+redirect_alt = DKey("{test}", mark=DKey.mark.REDIRECT)
+```
+
+This can be done in TOML using string formatting type conversion:
+```toml
+a_name = "{key!p}" # path key
+b_name = "{key!c}" # code key
+c_name = "{key!R}" # redirect key
+d_name = "{key!t}" # taskname key
+
+```
+
 
 ## Expansion Logic
 When you want to use a `DKey`'s value from a source, you expand it by passing in all the sources you want to try, in order:
