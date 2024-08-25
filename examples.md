@@ -56,7 +56,7 @@ actions              = [{ do="taskcode.basic:simple"}]
 Assuming there is a file under the `doot.toml` at `./.tasks/taskcode/basic.py`:
 ```python
 import logging
-printer = logging.getLogger("doot._printer")
+printer = logging.getLogger("_printer_")
 
 def simple(spec, state):
     # spec is a doot.structs.ActionSpec
