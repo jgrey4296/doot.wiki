@@ -158,7 +158,7 @@ These return a list or dict, respectively, without any further expansion.
 ### Imports
 When you are interfacing with non-doot code, it can be useful to import things.
 The decorator `@DKeyed.references` builds a key which interprets the retrieved value string
-as a `doot.structs.CodeReference`. This allows functions and classes to be easily imported,
+as a `jgdv.structs.code_ref.CodeReference`. This allows functions and classes to be easily imported,
 specified by a task spec.
 
 ### Passing State between tasks: PostBoxes
