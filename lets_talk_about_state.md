@@ -57,7 +57,7 @@ assert(isinstance(simple.expand({"simple": set([1,2,3,4])}, check=set|list), set
 assert(simple.expand({"blah": 2}, {"simple": 5}) == 5)
 ```
 
-
+## Fallbacks
 
 ## Decorators
 Of course, manually expanding keys is only a slight improvement.
