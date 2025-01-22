@@ -36,7 +36,7 @@ With the corresponding tasks:
 [[tasks.test]]
 name         = "simple.msg"
 ctor         = "task"
-cli          = [{ name="msgfile", type="str", default="", positional=true},]
+cli          = [{ name="msgfile", prefix=1, type="str", default=""}]
 actions      = [
         {do="log", msg="Got: {msgfile}" },
         {do="doot.actions.io:AppendAction", args=["## EXAMPLE DOOT MSG ADD"], to="{msgfile}"},
@@ -46,7 +46,7 @@ actions      = [
 [[tasks.test]]
 name         = "simple.precommit"
 ctor         = "task"
-cli          = [{ name="changed", type="list", default=[], positional=true}]
+cli          = [{ name="changed", prefix=1, type="list", default=[]}]
 actions      = [
         {do="log", msg="Changed files: {rest} "},
 ]

@@ -56,17 +56,17 @@ This enum provides a general set of states a task can be in.
 It is named *status* to differentiate it from a task's *state*, which is it's dictionary of
 value assignments during execution.
 
-
-
-## Flags
-### TaskMeta_f
+### TaskMeta_e
 These are flags which can be combined to describe attributes of a task.
 eg: i'ts a job, or internal, or the generated head of a job.
-### LocationMeta_f
+
+### LocationMeta_e
 Metadata categories used to describe locatons.
 Particularly whether the location is a file or directory,
 whether it is abstract or concrete,
 and whether it is protected from overwrites.
+
+## Flags
 ### Report_f
 These are flags to help execution reporters categorize events and filter them for output.
 

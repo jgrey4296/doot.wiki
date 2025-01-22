@@ -67,9 +67,9 @@ For example, the `BaseTask` implementation does so like this:
 def param_specs(cls) -> list[ParamSpec]:
     """  make class parameter specs  """
     return [
-        cls.build_param(name="help", default=False, invisible=True, prefix="--"),
-        cls.build_param(name="debug", default=False, invisible=True, prefix="--"),
-        cls.build_param(name="verbose", default=0, type=int, invisible=True, prefix="--")
+        cls.build_param(name="help",    default=False,       implicit=True, prefix="--"),
+        cls.build_param(name="debug",   default=False,       implicit=True, prefix="--"),
+        cls.build_param(name="verbose", default=0, type=int, implicit=True, prefix="--")
         ]
 ```
 
@@ -90,7 +90,7 @@ def param_specs(self) -> list:
         self.build_param(name="interrupt", default=False),
         self.build_param(name="dry-run", default=False),
         self.build_param(name="confirm", default=False),
-        self.build_param(name="target", type=list[str], default=[], positional=True),
+        self.build_param(prefix=1, name="target", type=list[str], default=[]),
         ]
 ```
 

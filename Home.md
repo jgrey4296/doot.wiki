@@ -20,6 +20,6 @@ While [[doot.toml|the-doot-toml]] and [[tasks.toml|tasks-toml]] detail how to sp
 
 See Also:
 [[The TOML Spec|https://toml.io/en/]]. 
-[[TomlGuard|https://github.com/jgrey4296/tomlguard]] for the library I use to access toml somewhat safely. 
+[[JGDV's ChainGuard|https://github.com/jgrey4296/jgdv]] for the structure I use to access toml somewhat safely. 
 [[Dootle|https://github.com/jgrey4296/dootle]] for extensions of doot that don't need to be in the core library. 
 And [[Corana|https://github.com/jgrey4296/corana]] for a library to use doot for ETLS tasks. 

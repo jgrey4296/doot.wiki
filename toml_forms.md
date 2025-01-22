@@ -29,7 +29,7 @@ head_actions = []
 # In a task spec
 cli                      = [
     # set as a positional arg: doot TASK blah. (target == blah)
-    { name="target", type="str", default="northernlion", positional=true }
+    { name="target", prefix=1, type="str", default="northernlion"}
     # with a constrained prefix: doot TASK --raise=major
     { name="raise", type="str", prefix="--", default="minor", desc="", constraints=["major", "minor", "patch"]},
     # bool flag: doot TASK -dry

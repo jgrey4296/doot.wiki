@@ -40,7 +40,7 @@ from doot.structs import TaskName, TaskSpec
 
 def my_simple_subtasker(spec, state):
   return [
-    TaskName.build("example::subtask"),
+    TaskName("example::subtask"),
     TaskSpec.build({"name":"simple::spec", "actions": [{"do":"log", "msg":"My Simple Subtas"}]})
   ]
 
