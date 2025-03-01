@@ -23,14 +23,14 @@ typed_key      : DKey = DKey("something", check=set|list)
 There are specialised DKey types:
 ```python
 # Will expand to a path:
-path_key = DKey("{temp}/{name}.log", mark=DKey.mark.PATH)
+path_key = DKey("{temp}/{name}.log", mark=DKey.Mark.PATH)
 # Will expand to a task name:
-name_key = DKey("{blah}::{bloo}", mark=DKey.mark.TASK)
+name_key = DKey("{blah}::{bloo}", mark=DKey.Mark.TASK)
 # Will expand to a code reference:
-code_key = DKey("doot.structs:{cls}", mark=DKey.mark.CODE)
+code_key = DKey("doot.structs:{cls}", mark=DKey.Mark.CODE)
 # Redirection:
 redirect = DKey("{test_}")
-redirect_alt = DKey("{test}", mark=DKey.mark.REDIRECT)
+redirect_alt = DKey("{test}", mark=DKey.Mark.REDIRECT)
 ```
 
 This can be done in TOML using string formatting type conversion:
@@ -106,7 +106,7 @@ Paths and locations can easily get complex, especially when working with variabl
 ``` python
 from doot.structs import DKey
 # Make a key that expands as a path
-key = DKey("{myroot}/subdir/{name}", explicit=True, mark=DKey.mark.PATH)
+key = DKey("{myroot}/subdir/{name}", explicit=True, mark=DKey.Mark.PATH)
 # Expand it:
 result : pl.Path = key.expand({"myroot": pl.Path.cwd()}, {"name": "bob"})
 assert(result == (pl.Path.cwd() / "subdir" / "bob"))
@@ -141,7 +141,7 @@ you can use an indirect key, `name_` -> `DKey` -> value.
 
 ``` python
 from doot.structs import DKey
-key = DKey("name_", mark=DKey.mark.REDIRECT)
+key = DKey("name_", mark=DKey.Mark.REDIRECT)
 result = key.expand({"name": "blah", "name_": "name_a"}, {"name_a": "bob"})
 assert(result == "name_a")
 assert(isinstance(result, DKey))
