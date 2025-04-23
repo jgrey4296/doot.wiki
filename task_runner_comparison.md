@@ -190,6 +190,8 @@ https://pydoit.org/contents.html
           }
 ```
 
+### Invoke
+https://www.pyinvoke.org/
 ## Javascript-Based
 
 ### Gulp
@@ -521,3 +523,9 @@ task write_file {
   output { File test = "wdl-helloworld-output.txt" }
 }
 ```
+
+## Dagger
+https://docs.dagger.io/
+## TaskCluster
+https://docs.taskcluster.net/docs/manual/tasks
+https://taskcluster-taskgraph.readthedocs.io/en/stable/index.html
