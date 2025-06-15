@@ -41,7 +41,7 @@ When `doot example::blah` is called, the output will be "The cli arg was: doot.t
 When `doot example::blah -file a/test/file.txt` is called, the output will be "The cli arg was: a/test/file.txt".
 
 ### Toml CLI Param Spec
-The logic and parameters of a cli argument (declared in toml) is managed by `doot._structs.param_spec:ParamSpec`.
+The logic and parameters of a cli argument (declared in toml) is managed by `jgdv.cli:ParamSpec`.
 
 It implements a `maybe_consume(self, args:list, data:dict)->int` method,
 which updates a dictionary if any args can be used by it, returning the number of args it has consumed.
@@ -63,7 +63,6 @@ For example, the `BaseTask` implementation does so like this:
 # cls.build_param is a mixin method from doot.mixins.param_spec:ParamSpecMaker_m
 
 @classmethod
-@property
 def param_specs(cls) -> list[ParamSpec]:
     """  make class parameter specs  """
     return [
@@ -83,9 +82,9 @@ There is a helper mixin, `doot.mixins.param_spec:ParamSpecMaker_m` which adds th
 
 Thus the run command implements:
 ``` python
-@property
 def param_specs(self) -> list:
-    return super().param_specs + [
+return [
+        *super().param_specs(),
         self.build_param(name="step", default=False),
         self.build_param(name="interrupt", default=False),
         self.build_param(name="dry-run", default=False),
